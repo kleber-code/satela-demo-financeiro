@@ -19,6 +19,14 @@ class AcessoTests(Base):
         r = self.client.get("/saude/")
         self.assertEqual((r.status_code, r.content), (200, b"ok"))
 
+    def test_visitante_entra_direto_no_sistema(self):
+        r = self.client.get("/", follow=True)
+        self.assertEqual((r.status_code, r.redirect_chain), (200, []))
+        self.assertEqual(r.context["user"].username, "financeiro")
+        self.assertFalse(r.context["user"].is_staff)
+        self.assertEqual(self.client.post(reverse("periodo_reabrir"), {"ano": 2020, "mes": 1}).status_code, 403)
+
+    @override_settings(DEMO_MODE=False)
     def test_login_obrigatorio(self):
         r = self.client.get("/")
         self.assertEqual(r.status_code, 302)

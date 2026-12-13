@@ -74,3 +74,7 @@ Atrás de proxy, `SECURE_PROXY_SSL_HEADER` usa `X-Forwarded-Proto`. Cookies de s
 - Juros/multa seguem uma regra fixa (2% + 1% a.m. pro rata); não há tabela por contrato.
 - Regime de DRE: competência para receitas/despesas e caixa para juros/multas; sem rateio entre centros de custo nem impostos reais.
 - Sem multiempresa, sem moedas, sem backup/restauração de anexos além do volume `/data`.
+
+## Acesso direto na demonstração
+
+Com `DEMO_MODE=1`, quem abre o sistema sem sessão entra sozinho como `financeiro` (sem `/admin/`). `/entrar/` continua disponível. Não há reset periódico dos dados: use `seed_demo --reset`.
